@@ -2,18 +2,27 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Models\Release;
 
 class CatalogController extends Controller
 {
     // index mit Request Parameter
-    public function index(Request $request) 
+    public function index() 
     {
-        return view('catalog.index');
+
+        $releases = Release::query()
+            ->with('genre')
+            ->latest('published_id')
+            ->latest('id')
+            ->get();
+
+        return view('catalog.index', compact('releases'));
     }
 
-    public function show()
+    public function show(Release $release)
     {
-        return view('catalog.show');
+        $release->loadMissing('genre');
+
+        return view('catalog.show', compact('release'));
     }
 }
