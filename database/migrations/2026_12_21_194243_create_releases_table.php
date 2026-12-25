@@ -14,12 +14,13 @@ return new class extends Migration
         Schema::create('releases', function (Blueprint $table) {
             $table->id();
             $table->foreignId('genre_id')->constrained()->restrictOnDelete();
+            $table->string('artist');
             $table->string('title');
             $table->string('slug')->unique();
             $table->string('type', 20); // single | ep | album
-            $table->string('cover_path')->nullable();
-            $table->date('release_date')->nullable();
-            $table->timestamp('published_at')->nullable()->index();
+            $table->string('cover_path');
+            $table->date('release_date');
+            $table->timestamp('published_at')->index();
             $table->timestamps();
         });
     }

@@ -2,11 +2,11 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use app\models\Track;
 
 class Release extends Model
 {
@@ -14,6 +14,7 @@ class Release extends Model
 
     protected $fillable = [
         'genre_id',
+        'artist',
         'title',
         'slug',
         'type',
@@ -30,13 +31,27 @@ class Release extends Model
         ];
     }
 
+    public function genre(): BelongsTo
+    {
+        return $this->belongsTo(Genre::class, 'genre_id');
+    }
+
     public function tracks(): HasMany
     {
         return $this->hasMany(Track::class);
     }
 
-    public function genre(): BelongsTo
+    protected function year(): Attribute
     {
-        return $this->belongsTo(Genre::class);
+        return Attribute::make(
+            get: fn (): ?int => $this->release_date?->year,
+        );
+    }
+
+    protected function genreName(): Attribute
+    {
+        return Attribute::make(
+            get: fn (): ?string => $this->genre?->name,
+        );
     }
 }
