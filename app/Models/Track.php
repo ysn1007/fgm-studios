@@ -21,6 +21,19 @@ class Track extends Model
         'sort_order',
     ];
 
+    public function formattedDuration(): ?string
+    {
+        if ($this->duration_seconds === null) {
+            return null;
+        }
+
+        $totalSeconds = max(0, (int) $this->duration_seconds);
+        $minutes = intdiv($totalSeconds, 60);
+        $seconds = $totalSeconds % 60;
+
+        return sprintf('%02d:%02d', $minutes, $seconds);
+    }
+
     protected function casts(): array
     {
         return [

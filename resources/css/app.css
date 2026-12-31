@@ -160,19 +160,27 @@
         object-fit: cover;
     }
 
+    .release-artist-title {
+        align-items: baseline;
+    }
+
     .release-artist {
         font-size: 0.95rem;
     }
 
-    .release-title, .release-genre, .release-year {
+    .release-title {
+        font-size: 0.95rem;
+    }
+
+    .release-producer, .release-genre, .release-year {
         color: var(--muted);
         margin: 0;
         font-size: 0.95rem;
     }
 
-    .release-genre {
+    /* .release-genre {
         margin: 0rem 0 0.9rem;
-    }
+    } */
 
     .release-link {
         align-self: flex-start;
